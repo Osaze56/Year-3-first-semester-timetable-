@@ -1,107 +1,758 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b1220">
+
 <title>Computer Science | First Semester Timetable</title>
+
 <style>
-:root{--bg:#0b1220;--panel:#111c2e;--panel2:#16243a;--line:#26364e;--text:#eef4ff;--muted:#9aabc2;--accent:#62e6c5;--accent2:#a8f3df;--red:#ff6b70}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17304a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:1440px;margin:auto;padding:36px 24px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.title{font-size:clamp(28px,4vw,48px);line-height:1.08;letter-spacing:-.04em;margin:9px 0}.sub{color:var(--muted);margin:10px 0 0}.session{border:1px solid #33516a;background:#14283a;padding:10px 14px;border-radius:999px;color:var(--accent2);font-size:12px;white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}.stat{background:linear-gradient(145deg,#15243a,#101a2b);border:1px solid var(--line);border-radius:18px;padding:17px 19px}.stat strong{display:block;font-size:25px;letter-spacing:-.04em}.stat span{color:var(--muted);font-size:12px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:32px 0 14px}.section-head h2{font-size:20px;margin:0;letter-spacing:-.02em}.section-head p{color:var(--muted);font-size:12px;margin:4px 0 0}
-.legend{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
-.table-shell{border:1px solid var(--line);border-radius:20px;overflow:auto;background:#0f1929;box-shadow:0 22px 60px #0003}
-table{width:100%;min-width:950px;border-collapse:separate;border-spacing:0;table-layout:fixed}th,td{border-right:1px solid #223149;border-bottom:1px solid #223149;padding:10px 7px;text-align:center;vertical-align:middle}th{background:#17263b;color:#b9c9dd;font-size:11px;letter-spacing:.04em;font-weight:800;height:54px}th:first-child{width:76px;position:sticky;left:0;z-index:3}td:first-child{position:sticky;left:0;z-index:2;background:#15243a;color:var(--accent);font-weight:800;font-size:12px}td{height:86px;background:#101b2c}.empty{color:#3e5069;font-size:12px}.course{display:block;width:100%;border:1px solid #78414c;background:linear-gradient(145deg,#482b2b,#2a2636);color:#ffe7e8;border-radius:10px;padding:8px 5px;margin:2px 0;cursor:pointer;font-weight:800;font-size:11px;line-height:1.25;transition:.18s;text-align:center}.course:hover,.course:focus-visible{transform:translateY(-2px);border-color:var(--red);box-shadow:0 7px 20px #ff6b7026;outline:none}.course small{display:block;color:#e9aeb3;font-weight:500;font-size:10px;margin-top:4px}
-.note{margin:12px 2px 0;color:var(--muted);font-size:12px}
-.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.course-card{background:linear-gradient(145deg,#17263b,#111c2e);border:1px solid var(--line);border-radius:15px;padding:16px;text-align:left;color:var(--text);cursor:pointer;transition:.18s}.course-card:hover{transform:translateY(-3px);border-color:#4e9d91}.course-card strong{display:block;font-size:15px}.course-card span{color:var(--muted);font-size:12px}.course-card em{display:inline-block;font-style:normal;color:var(--accent);font-size:10px;margin-top:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
-.info{margin-top:24px;background:#142338;border:1px solid #2b435e;border-radius:18px;padding:20px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}.info h3{margin:0 0 5px;font-size:18px}.info p{margin:0;color:var(--muted);font-size:13px}.info .lecturer{color:var(--accent2);font-weight:700;margin-top:9px}.close{border:1px solid #3b526e;color:var(--text);background:#1a2b42;border-radius:10px;padding:9px 13px;cursor:pointer}
-footer{color:#71839c;font-size:11px;text-align:center;margin-top:34px}
-@media(max-width:650px){.wrap{padding:25px 13px 40px}.top{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.stat span{font-size:10px}.section-head{align-items:flex-start;flex-direction:column}.info{grid-template-columns:1fr}.close{justify-self:start}}
+:root{
+  --bg:#0b1220;
+  --panel:#111c2e;
+  --panel2:#16243a;
+  --line:#26364e;
+  --text:#eef4ff;
+  --muted:#9aabc2;
+  --accent:#62e6c5;
+  --accent2:#a8f3df;
+  --red:#ff6b70;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 15% 0%,#17304a 0,transparent 38%),var(--bg);
+  color:var(--text);
+  font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+}
+
+.wrap{
+  max-width:1440px;
+  margin:auto;
+  padding:36px 24px 60px;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  margin-bottom:28px;
+}
+
+.eyebrow{
+  color:var(--accent);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+
+.title{
+  font-size:clamp(28px,4vw,48px);
+  line-height:1.08;
+  letter-spacing:-.04em;
+  margin:9px 0;
+}
+
+.sub{
+  color:var(--muted);
+  margin:10px 0 0;
+}
+
+.session{
+  border:1px solid #33516a;
+  background:#14283a;
+  padding:10px 14px;
+  border-radius:999px;
+  color:var(--accent2);
+  font-size:12px;
+  white-space:nowrap;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin:26px 0;
+}
+
+.stat{
+  background:linear-gradient(145deg,#15243a,#101a2b);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:17px 19px;
+}
+
+.stat strong{
+  display:block;
+  font-size:25px;
+  letter-spacing:-.04em;
+}
+
+.stat span{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:16px;
+  margin:32px 0 14px;
+}
+
+.section-head h2{
+  font-size:20px;
+  margin:0;
+  letter-spacing:-.02em;
+}
+
+.section-head p{
+  color:var(--muted);
+  font-size:12px;
+  margin:4px 0 0;
+}
+
+.legend{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--red);
+  display:inline-block;
+}
+
+.table-shell{
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:auto;
+  background:#0f1929;
+  box-shadow:0 22px 60px #0003;
+}
+
+table{
+  width:100%;
+  min-width:950px;
+  border-collapse:separate;
+  border-spacing:0;
+  table-layout:fixed;
+}
+
+th,td{
+  border-right:1px solid #223149;
+  border-bottom:1px solid #223149;
+  padding:10px 7px;
+  text-align:center;
+  vertical-align:middle;
+}
+
+th{
+  background:#17263b;
+  color:#b9c9dd;
+  font-size:11px;
+  letter-spacing:.04em;
+  font-weight:800;
+  height:54px;
+}
+
+th:first-child{
+  width:76px;
+  position:sticky;
+  left:0;
+  z-index:3;
+}
+
+td:first-child{
+  position:sticky;
+  left:0;
+  z-index:2;
+  background:#15243a;
+  color:var(--accent);
+  font-weight:800;
+  font-size:12px;
+}
+
+td{
+  height:86px;
+  background:#101b2c;
+}
+
+.empty{
+  color:#3e5069;
+  font-size:12px;
+}
+
+.course{
+  display:block;
+  width:100%;
+  border:1px solid #78414c;
+  background:linear-gradient(145deg,#482b2b,#2a2636);
+  color:#ffe7e8;
+  border-radius:10px;
+  padding:8px 5px;
+  margin:2px 0;
+  cursor:pointer;
+  font-weight:800;
+  font-size:11px;
+  line-height:1.25;
+  transition:.18s;
+  text-align:center;
+}
+
+.course:hover,.course:focus-visible{
+  transform:translateY(-2px);
+  border-color:var(--red);
+  box-shadow:0 7px 20px #ff6b7026;
+  outline:none;
+}
+
+.course small{
+  display:block;
+  color:#e9aeb3;
+  font-weight:500;
+  font-size:10px;
+  margin-top:4px;
+}
+
+.note{
+  margin:12px 2px 0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.courses{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;
+}
+
+.course-card{
+  background:linear-gradient(145deg,#17263b,#111c2e);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:16px;
+  text-align:left;
+  color:var(--text);
+  cursor:pointer;
+  transition:.18s;
+}
+
+.course-card:hover{
+  transform:translateY(-3px);
+  border-color:#4e9d91;
+}
+
+.course-card strong{
+  display:block;
+  font-size:15px;
+}
+
+.course-card span{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.course-card em{
+  display:inline-block;
+  font-style:normal;
+  color:var(--accent);
+  font-size:10px;
+  margin-top:12px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+.info{
+  margin-top:24px;
+  background:#142338;
+  border:1px solid #2b435e;
+  border-radius:18px;
+  padding:20px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:16px;
+  align-items:center;
+}
+
+.info h3{
+  margin:0 0 5px;
+  font-size:18px;
+}
+
+.info p{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.info .lecturer{
+  color:var(--accent2);
+  font-weight:700;
+  margin-top:9px;
+}
+
+.close{
+  border:1px solid #3b526e;
+  color:var(--text);
+  background:#1a2b42;
+  border-radius:10px;
+  padding:9px 13px;
+  cursor:pointer;
+}
+
+footer{
+  color:#71839c;
+  font-size:11px;
+  text-align:center;
+  margin-top:34px;
+}
+
+@media(max-width:650px){
+  .wrap{
+    padding:25px 13px 40px;
+  }
+
+  .top{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .stats{
+    gap:8px;
+  }
+
+  .stat{
+    padding:13px;
+  }
+
+  .stat strong{
+    font-size:21px;
+  }
+
+  .stat span{
+    font-size:10px;
+  }
+
+  .section-head{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .info{
+    grid-template-columns:1fr;
+  }
+
+  .close{
+    justify-self:start;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <main class="wrap">
+
   <header class="top">
-    <div><div class="eyebrow">Bayelsa Medical University · Computer Science</div><h1 class="title">Your semester,<br>at a glance.</h1><p class="sub">First Semester Timetable · 2026/2027 Academic Session</p></div>
+    <div>
+      <div class="eyebrow">
+        Bayelsa Medical University · Computer Science
+      </div>
+
+      <h1 class="title">
+        Your semester,<br>at a glance.
+      </h1>
+
+      <p class="sub">
+        First Semester Timetable · 2026/2027 Academic Session
+      </p>
+    </div>
+
     <div class="session">2026 / 2027 SESSION</div>
   </header>
+
   <section class="stats">
-    <div class="stat"><strong>5</strong><span>Timetable days</span></div>
-    <div class="stat"><strong id="courseCount">7</strong><span>Highlighted courses</span></div>
-    <div class="stat"><strong>8 AM – 6 PM</strong><span>Timetable window</span></div>
+
+    <div class="stat">
+      <strong>5</strong>
+      <span>Timetable days</span>
+    </div>
+
+    <div class="stat">
+      <strong id="courseCount">6</strong>
+      <span>Unique courses</span>
+    </div>
+
+    <div class="stat">
+      <strong>8 AM – 6 PM</strong>
+      <span>Timetable window</span>
+    </div>
+
   </section>
-  <div class="section-head"><div><h2>Weekly timetable</h2><p>Only the red-marked entries from your document are shown. Tap any course to view its details.</p></div><div class="legend"><i class="dot"></i> Required courses</div></div>
-  <div class="table-shell">
-    <table aria-label="Highlighted Computer Science timetable">
-      <thead><tr><th>DAY</th><th>8–9</th><th>9–10</th><th>10–11</th><th>11–12</th><th>12–1</th><th>1–2</th><th>2–3</th><th>3–4</th><th>4–5</th><th>5–6</th></tr></thead>
-      <tbody id="timetable"></tbody>
-    </table>
+
+  <div class="section-head">
+    <div>
+      <h2>Weekly timetable</h2>
+      <p>Only the red-marked entries from your document are shown. Tap any course to view its details.</p>
+    </div>
+
+    <div class="legend">
+      <i class="dot"></i> Required courses
+    </div>
   </div>
-  <p class="note">Times follow the hourly columns in the uploaded timetable. Some course blocks span more than one hour.</p>
-  <div class="section-head"><div><h2>Course directory</h2><p>Choose a course to open its lecturer information.</p></div></div>
+
+  <div class="table-shell">
+
+    <table aria-label="Highlighted Computer Science timetable">
+
+      <thead>
+        <tr>
+          <th>DAY</th>
+          <th>8–9</th>
+          <th>9–10</th>
+          <th>10–11</th>
+          <th>11–12</th>
+          <th>12–1</th>
+          <th>1–2</th>
+          <th>2–3</th>
+          <th>3–4</th>
+          <th>4–5</th>
+          <th>5–6</th>
+        </tr>
+      </thead>
+
+      <tbody id="timetable"></tbody>
+
+    </table>
+
+  </div>
+
+  <p class="note">
+    Times follow the hourly columns in the uploaded timetable. Some course blocks span more than one hour.
+  </p>
+
+  <div class="section-head">
+    <div>
+      <h2>Course directory</h2>
+      <p>Choose a course to open its lecturer information.</p>
+    </div>
+  </div>
+
   <div class="courses" id="courseDirectory"></div>
+
   <section class="info" id="courseInfo" aria-live="polite">
-    <div><h3>Select a course</h3><p>Course details and lecturer information will appear here.</p></div>
+
+    <div>
+      <h3>Select a course</h3>
+      <p>Course details and lecturer information will appear here.</p>
+    </div>
+
   </section>
-  <footer>Prepared from the uploaded Computer Science First Semester Timetable · 2026/2027</footer>
+
+  <footer>
+    Prepared from the uploaded Computer Science First Semester Timetable · 2026/2027
+  </footer>
+
 </main>
+
 <script>
+
+// COURSE INFORMATION
+
 const courses = {
-  "CSC 309": {type:"Lecture", lecturer:"Dr. Julius", venue:"CBT", courseCode:"Artificial Intelligence"},
-  "BMU-CSC 303": {type:"Lecture", lecturer:"Dr. Chuks", venue:"Networking Lab"},
-  "ICT 305": {type:"Lecture", lecturer:"Dr. Ikogi", venue:"Hardware Lab"},
-  "CSC 309 PRACT": {type:"Practical", lecturer:"Dr. Julius", venue:"CBT"},
-  "BMU-CSC 307": {type:"Lecture", lecturer:"Dr. Julius", venue:"Hardware Lab"},
-  "CYB 201": {type:"Lecture", lecturer:"Dr. Ikogi", venue:"Hardware Lab"},
-  "ICT 305 PRACT": {type:"Practical", lecturer:"Dr. Ikogi", venue:"Hardware Lab"},
-  "ENT 311": {type:"Lecture", lecturer:"Unknown", venue:"Auditorium"},
-  "CSC 301 PRACT": {type:"Practical", lecturer:"Dr. Chuks", venue:"CBT"},
-  "BMU-CSC 303 PRACT": {type:"Practical", lecturer:"Dr. Chucks", venue:"CBT"},
-  "CSC 301": {type:"Lecture", lecturer:"Dr. Chucks", venue:"Hardware Lab"}
-};
-// Each item is [course code, venue]. Hour indexes run from 0 (8–9) to 9 (5–6).
-const schedule = {
-  MON: {2:[["CSC 309","CBT","Artificial Intelligence"]],3:[["CSC 309","CBT"]],4:[["BMU-CSC 303","Networking Lab"]],5:[["BMU-CSC 303","Networking Lab"]],6:[["ICT 305","Hardware Lab"]],7:[["ICT 305","Hardware Lab"]]},
-  TUE: {2:[["CSC 309 PRACT","CBT"]],3:[["CSC 309 PRACT","CBT"]],4:[["CSC 309 PRACT","CBT"]]},
-  WED: {0:[["BMU-CSC 307","Hardware Lab"]],1:[["BMU-CSC 307","Hardware Lab"]],3:[["CYB 201","Hardware Lab"]],4:[["CYB 201","Hardware Lab"]],5:[["ICT 305 PRACT","Hardware Lab"]],6:[["ICT 305 PRACT","Hardware Lab"]],7:[["ICT 305 PRACT","Hardware Lab"]]},
-  THU: {0:[["ENT 311","Auditorium"]],1:[["ENT 311","Auditorium"]],3:[["CSC 301 PRACT","CBT"]],4:[["CSC 301 PRACT","CBT"]],5:[["CSC 301 PRACT","CBT"]],6:[["BMU-CSC 303 PRACT","CBT"]],7:[["BMU-CSC 303 PRACT","CBT"]],8:[["BMU-CSC 303 PRACT","CBT"]]},
-  FRI: {6:[["CSC 301","Hardware Lab"]],7:[["CSC 301","Hardware Lab"]]}
-};
-const days=Object.keys(schedule);
-const tbody=document.getElementById("timetable");
-function showCourse(name, venue){
-  const c=courses[name];
-  document.getElementById("courseInfo").innerHTML=`<div><h3>${name}</h3><p>${c.type} · ${venue || c.venue}</p><p class="lecturer">Lecturer: ${c.lecturer}</p></div><button class="close" onclick="document.getElementById('courseInfo').scrollIntoView({behavior:'smooth',block:'nearest'})">Selected course</button>`;
-}
-days.forEach(day=>{
-  const tr=document.createElement("tr");
-  tr.innerHTML=`<td>${day}</td>`;
-  for(let hour=0;hour<10;hour++){
-    const td=document.createElement("td");
-    const items=schedule[day][hour]||[];
-    if(!items.length) td.innerHTML='<span class="empty">—</span>';
-    items.forEach(([name,venue])=>{
-      const b=document.createElement("button");
-      b.className="course";b.innerHTML=`${name}<small>${venue}</small>`;
-      b.setAttribute("aria-label",`Show details for ${name}`);
-      b.addEventListener("click",()=>showCourse(name,venue));
-      td.appendChild(b);
-    });
-    tr.appendChild(td);
+
+  "CSC 309": {
+    title:"Artificial Intelligence",
+    type:"Lecture",
+    lecturer:"Dr. Julius",
+    venue:"CBT"
+  },
+
+  "BMU-CSC 303": {
+    title:"Analysis and Design of Health Systems",
+    type:"Lecture",
+    lecturer:"Dr. Chuks",
+    venue:"Networking Lab"
+  },
+
+  "ICT 305": {
+    title:"Data Communication Systems and Networks",
+    type:"Lecture",
+    lecturer:"Dr. Ikogi",
+    venue:"Hardware Lab"
+  },
+
+  "CSC 309 PRACT": {
+    title:"Artificial Intelligence",
+    type:"Practical",
+    lecturer:"Dr. Julius",
+    venue:"CBT"
+  },
+
+  "BMU-CSC 307": {
+    title:"Machine Learning and Applications",
+    type:"Lecture",
+    lecturer:"Dr. Julius",
+    venue:"Hardware Lab"
+  },
+
+  "CYB 201": {
+    title:"Introduction to Cybersecurity and Strategies",
+    type:"Lecture",
+    lecturer:"Dr. Ikogi",
+    venue:"Hardware Lab"
+  },
+
+  "ICT 305 PRACT": {
+    title:"Data Communication Systems and Networks",
+    type:"Practical",
+    lecturer:"Dr. Ikogi",
+    venue:"Hardware Lab"
+  },
+
+  "ENT 311": {
+    title:"Entrepreneurship",
+    type:"Lecture",
+    lecturer:"Unknown",
+    venue:"Auditorium"
+  },
+
+  "CSC 301 PRACT": {
+    title:"Data Structures",
+    type:"Practical",
+    lecturer:"Dr. Chuks",
+    venue:"CBT"
+  },
+
+  "BMU-CSC 303 PRACT": {
+    title:"Analysis and Design of Health Systems",
+    type:"Practical",
+    lecturer:"Dr. Chuks",
+    venue:"CBT"
+  },
+
+  "CSC 301": {
+    title:"Data Structures",
+    type:"Lecture",
+    lecturer:"Dr. Chuks",
+    venue:"Hardware Lab"
   }
+
+};
+
+
+// TIMETABLE DATA
+
+const schedule = {
+
+  MON: {
+    2:[["CSC 309","CBT"]],
+    3:[["CSC 309","CBT"]],
+    4:[["BMU-CSC 303","Networking Lab"]],
+    5:[["BMU-CSC 303","Networking Lab"]],
+    6:[["ICT 305","Hardware Lab"]],
+    7:[["ICT 305","Hardware Lab"]]
+  },
+
+  TUE: {
+    2:[["CSC 309 PRACT","CBT"]],
+    3:[["CSC 309 PRACT","CBT"]],
+    4:[["CSC 309 PRACT","CBT"]]
+  },
+
+  WED: {
+    0:[["BMU-CSC 307","Hardware Lab"]],
+    1:[["BMU-CSC 307","Hardware Lab"]],
+    3:[["CYB 201","Hardware Lab"]],
+    4:[["CYB 201","Hardware Lab"]],
+    5:[["ICT 305 PRACT","Hardware Lab"]],
+    6:[["ICT 305 PRACT","Hardware Lab"]],
+    7:[["ICT 305 PRACT","Hardware Lab"]]
+  },
+
+  THU: {
+    0:[["ENT 311","Auditorium"]],
+    1:[["ENT 311","Auditorium"]],
+    3:[["CSC 301 PRACT","CBT"]],
+    4:[["CSC 301 PRACT","CBT"]],
+    5:[["CSC 301 PRACT","CBT"]],
+    6:[["BMU-CSC 303 PRACT","CBT"]],
+    7:[["BMU-CSC 303 PRACT","CBT"]],
+    8:[["BMU-CSC 303 PRACT","CBT"]]
+  },
+
+  FRI: {
+    6:[["CSC 301","Hardware Lab"]],
+    7:[["CSC 301","Hardware Lab"]]
+  }
+
+};
+
+
+// DISPLAY SELECTED COURSE
+
+function showCourse(name,venue){
+
+  const c = courses[name];
+
+  document.getElementById("courseInfo").innerHTML = `
+
+    <div>
+
+      <h3>${c.title}</h3>
+
+      <p>Course Code: ${name}</p>
+
+      <p>${c.type} · ${venue || c.venue}</p>
+
+      <p class="lecturer">
+        Lecturer: ${c.lecturer}
+      </p>
+
+    </div>
+
+    <button class="close" onclick="
+      document.getElementById('courseInfo').scrollIntoView({
+        behavior:'smooth',
+        block:'nearest'
+      })
+    ">
+      Selected course
+    </button>
+
+  `;
+
+}
+
+
+// GENERATE TIMETABLE
+
+const days = Object.keys(schedule);
+
+const tbody = document.getElementById("timetable");
+
+days.forEach(day => {
+
+  const tr = document.createElement("tr");
+
+  tr.innerHTML = `<td>${day}</td>`;
+
+  for(let hour = 0; hour < 10; hour++){
+
+    const td = document.createElement("td");
+
+    const items = schedule[day][hour] || [];
+
+    if(!items.length){
+
+      td.innerHTML = '<span class="empty">—</span>';
+
+    }
+
+    items.forEach(([name,venue]) => {
+
+      const b = document.createElement("button");
+
+      b.className = "course";
+
+      b.innerHTML = `
+        ${name}
+        <small>${venue}</small>
+      `;
+
+      b.setAttribute(
+        "aria-label",
+        `Show details for ${name}`
+      );
+
+      b.addEventListener("click",() => {
+        showCourse(name,venue);
+      });
+
+      td.appendChild(b);
+
+    });
+
+    tr.appendChild(td);
+
+  }
+
   tbody.appendChild(tr);
+
 });
-const directory=document.getElementById("courseDirectory");
-Object.keys(courses).forEach(name=>{
-  const c=courses[name], b=document.createElement("button");
-  b.className="course-card";
-  b.innerHTML=`<strong>${name}</strong><span>${c.type} · ${c.venue}</span><em>View lecturer details ↗</em>`;
-  b.addEventListener("click",()=>{showCourse(name,c.venue);document.getElementById("courseInfo").scrollIntoView({behavior:"smooth",block:"center"});});
+
+
+// GENERATE COURSE DIRECTORY
+
+const directory = document.getElementById("courseDirectory");
+
+// Remove duplicate practical entries when displaying unique courses.
+
+const uniqueCourses = {};
+
+Object.keys(courses).forEach(name => {
+
+  const code = name.replace(" PRACT","");
+
+  if(!uniqueCourses[code]){
+    uniqueCourses[code] = courses[name];
+  }
+
+});
+
+Object.keys(uniqueCourses).forEach(code => {
+
+  const c = uniqueCourses[code];
+
+  const b = document.createElement("button");
+
+  b.className = "course-card";
+
+  b.innerHTML = `
+    <strong>${c.title}</strong>
+
+    <span>${code} · ${c.type} · ${c.venue}</span>
+
+    <em>View lecturer details ↗</em>
+  `;
+
+  b.addEventListener("click",() => {
+
+    showCourse(code,c.venue);
+
+    document.getElementById("courseInfo").scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
+
+  });
+
   directory.appendChild(b);
+
 });
-// document.getElementById("courseCount").textContent=Object.keys(courses).length;
+
+
+// UPDATE COURSE COUNTER
+
+document.getElementById("courseCount").textContent =
+  Object.keys(uniqueCourses).length;
+
 </script>
+
 </body>
-</html>
+  </html>
+  
